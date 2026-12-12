@@ -15,14 +15,13 @@
   <div class="where">
     <p class="venue">会場名</p>
     <p class="city">横浜</p>
-    <p class="status">OPEN 17:30 / START 18:00</p>
   </div>
 </li>
 ```
 
 - 日付: `YYYY.MM.DD` と曜日（`SAT` / `SUN` など）
 - 会場名・街
-- `status` には開場・開演・料金など、決まった情報を入れる（未定なら「詳細未定」）
+- 開場・開演・料金などが決まったら、`<p>` を1行追加して書く（例: `<p class="city">OPEN 17:30 / START 18:00</p>`）
 - 追加は `<li class="show">` を1ブロックまるごとコピーして増やす
 - 終わった公演はブロックごと削除
 
