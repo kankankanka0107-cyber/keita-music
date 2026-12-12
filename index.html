@@ -104,12 +104,26 @@
   }
   .show{
     border-bottom:1px solid var(--line);
-    padding:26px 0;
+  }
+  .show-btn{
+    width:100%;
     display:grid;
-    grid-template-columns:132px 1fr;
+    grid-template-columns:132px 1fr auto;
     gap:6px 28px;
     align-items:start;
+    padding:26px 0;
+    margin:0;
+    background:none;
+    border:0;
+    color:inherit;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:opacity .15s ease;
   }
+  .show-btn:active{opacity:.6}
+  .show-btn:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
   .date{
     font-size:19px;
     font-weight:700;
@@ -126,6 +140,7 @@
     margin-top:4px;
   }
   .where .venue{
+    display:block;
     font-size:19px;
     font-weight:700;
     letter-spacing:.04em;
@@ -133,11 +148,114 @@
     margin:0;
   }
   .where .city{
+    display:block;
     font-size:12px;
     letter-spacing:.16em;
     color:var(--dim);
     margin:6px 0 0;
   }
+  .cue{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding-top:5px;
+    color:var(--dim);
+    font-size:11px;
+    letter-spacing:.16em;
+    white-space:nowrap;
+    transition:color .15s ease;
+  }
+  .cue-mark{
+    position:relative;
+    display:block;
+    width:15px;
+    height:15px;
+    border:1px solid var(--line2);
+    border-radius:50%;
+    flex:0 0 auto;
+  }
+  .cue-mark::before,
+  .cue-mark::after{
+    content:"";
+    position:absolute;
+    background:var(--accent);
+  }
+  .cue-mark::before{left:3px;right:3px;top:50%;height:1px;transform:translateY(-50%)}
+  .cue-mark::after{top:3px;bottom:3px;left:50%;width:1px;transform:translateX(-50%);transition:opacity .2s ease}
+  .show-btn[aria-expanded="true"] .cue-mark::after{opacity:0}
+  .show-btn[aria-expanded="true"] .cue{color:var(--fg)}
+  @media (hover:hover){
+    .show-btn:hover .cue{color:var(--fg)}
+  }
+
+  /* ---------- detail ---------- */
+  .detail{
+    padding:0 0 32px;
+  }
+  .detail[hidden]{display:none}
+  .detail-inner{
+    border-left:1px solid var(--line2);
+    padding:2px 0 2px 20px;
+  }
+  .d-title{
+    margin:0 0 6px;
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:.03em;
+    line-height:1.5;
+  }
+  .d-note{
+    margin:0 0 20px;
+    font-size:13px;
+    letter-spacing:.03em;
+    color:var(--dim);
+    line-height:1.6;
+  }
+  .d-specs{
+    list-style:none;
+    margin:0 0 22px;
+    padding:0;
+    display:grid;
+    gap:7px;
+    font-size:15px;
+    letter-spacing:.03em;
+    line-height:1.5;
+  }
+  .d-label{
+    margin:0 0 12px;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--dim);
+  }
+  .acts{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:10px;
+    counter-reset:act;
+  }
+  .acts li{
+    counter-increment:act;
+    display:grid;
+    grid-template-columns:1.5em 1fr auto;
+    gap:10px;
+    align-items:baseline;
+    font-size:15px;
+    letter-spacing:.03em;
+    line-height:1.5;
+  }
+  .acts li::before{
+    content:counter(act) ".";
+    font-size:12px;
+    color:var(--dim);
+  }
+  .act-time{
+    font-size:13px;
+    color:var(--dim);
+    white-space:nowrap;
+  }
+
   /* ---------- footer ---------- */
   footer{
     position:relative;
@@ -153,11 +271,16 @@
   }
 
   @media (max-width:560px){
-    .show{
-      grid-template-columns:1fr;
-      gap:10px;
+    .show-btn{
+      grid-template-columns:1fr auto;
+      gap:8px 16px;
       padding:22px 0;
     }
+    .date{grid-column:1;grid-row:1}
+    .cue{grid-column:2;grid-row:1;justify-self:end;padding-top:4px}
+    .where{grid-column:1;grid-row:2}
+    .detail{padding-left:0}
+    .detail-inner{padding-left:16px}
     .date .dow{
       display:inline;
       margin-left:8px;
@@ -182,17 +305,33 @@
 
     <ul class="shows">
       <li class="show">
-        <div class="date">2027.01.09<span class="dow">（土）</span></div>
-        <div class="where">
-          <p class="venue">白楽Nap</p>
-          <p class="city">横浜</p>
-        </div>
-      </li>
-      <li class="show">
-        <div class="date">2027.02.07<span class="dow">（日）</span></div>
-        <div class="where">
-          <p class="venue">白楽Nap</p>
-          <p class="city">横浜</p>
+        <button class="show-btn" type="button" aria-expanded="false" aria-controls="show-20270109">
+          <span class="date">2027.01.09<span class="dow">（土）</span></span>
+          <span class="where">
+            <span class="venue">白楽Nap</span>
+            <span class="city">横浜</span>
+          </span>
+          <span class="cue"><span class="cue-label">詳細</span><span class="cue-mark" aria-hidden="true"></span></span>
+        </button>
+        <div class="detail" id="show-20270109" hidden>
+          <div class="detail-inner">
+            <p class="d-title">2027年1/9（土）「Delight （歓喜）」</p>
+            <p class="d-note">ーウタイ始め（先着にて振る舞い酒あり）ー</p>
+            <ul class="d-specs">
+              <li>・会場：白楽Nap</li>
+              <li>・OP/ST 17:10/17:30</li>
+              <li>・入場料：¥1.600＋1dr¥600</li>
+            </ul>
+            <p class="d-label">（出演順）</p>
+            <ol class="acts">
+              <li><span class="act-name">継歌（けいた）</span><span class="act-time">（17:30-18:00）</span></li>
+              <li><span class="act-name">黒羽ヒロユキ</span><span class="act-time">（18:05–18:35）</span></li>
+              <li><span class="act-name">梅本友樹</span><span class="act-time">（18:40-19:10）</span></li>
+              <li><span class="act-name">sacci</span><span class="act-time">（19:15-19:45）</span></li>
+              <li><span class="act-name">NAOKI KATO</span><span class="act-time">（19:50-20:20）</span></li>
+              <li><span class="act-name">黒田梢</span><span class="act-time">（20:25-20:55）</span></li>
+            </ol>
+          </div>
         </div>
       </li>
     </ul>
@@ -201,5 +340,22 @@
 </div>
 
 <footer>&copy; 2026 継歌</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.show-btn');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      btn.addEventListener('click', function () {
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        panel.hidden = isOpen;
+        var label = btn.querySelector('.cue-label');
+        if (label) label.textContent = isOpen ? '詳細' : '閉じる';
+      });
+    });
+  })();
+</script>
 </body>
 </html>
