@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>継歌 / KEIKA</title>
+<meta name="description" content="シンガーソングライター継歌（KEIKA）のライブ情報。">
+<meta property="og:title" content="継歌 / KEIKA">
+<meta property="og:description" content="シンガーソングライター継歌（KEIKA）のライブ情報。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg2:#141416;
+    --line:#2a2a2e;
+    --line2:#3a3a40;
+    --fg:#f2f2f0;
+    --dim:#8d8d93;
+    --accent:#c9c9c9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.6;
+    font-feature-settings:"palt" 1;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,0.07), rgba(255,255,255,0) 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, rgba(0,0,0,0) 1px 3px);
+    z-index:0;
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px;
+    flex:1 0 auto;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    padding:clamp(56px,13vh,120px) 0 clamp(40px,7vh,64px);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--dim);
+    margin:0 0 18px;
+  }
+  h1{
+    margin:0;
+    font-size:clamp(46px,13vw,92px);
+    line-height:.94;
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  h1 .slash{
+    display:inline-block;
+    color:var(--dim);
+    font-weight:300;
+    margin:0 .12em;
+  }
+  h1 .roman{
+    display:block;
+    font-size:.42em;
+    letter-spacing:.3em;
+    font-weight:700;
+    margin-top:.5em;
+    color:var(--fg);
+  }
+  .tag{
+    margin:22px 0 0;
+    font-size:13px;
+    letter-spacing:.18em;
+    color:var(--dim);
+  }
+  .rule{
+    display:block;
+    width:56px;
+    height:3px;
+    background:var(--fg);
+    margin:26px 0 0;
+  }
+
+  /* ---------- live ---------- */
+  section{
+    padding:clamp(40px,7vh,72px) 0 0;
+  }
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin:0 0 26px;
+  }
+  h2{
+    margin:0;
+    font-size:clamp(20px,4.6vw,26px);
+    font-weight:800;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+  }
+  .sec-head .ja{
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--dim);
+    font-weight:400;
+  }
+  .shows{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-top:1px solid var(--line2);
+  }
+  .show{
+    border-bottom:1px solid var(--line);
+    padding:26px 0;
+    display:grid;
+    grid-template-columns:132px 1fr;
+    gap:6px 28px;
+    align-items:start;
+  }
+  .date{
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:.06em;
+    white-space:nowrap;
+    line-height:1.35;
+  }
+  .date .dow{
+    display:block;
+    font-size:11px;
+    font-weight:400;
+    letter-spacing:.22em;
+    color:var(--dim);
+    margin-top:6px;
+  }
+  .where .venue{
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:.04em;
+    line-height:1.35;
+    margin:0;
+  }
+  .where .city{
+    font-size:12px;
+    letter-spacing:.16em;
+    color:var(--dim);
+    margin:6px 0 0;
+  }
+  .where .status{
+    display:inline-block;
+    margin:14px 0 0;
+    padding:5px 10px;
+    font-size:11px;
+    letter-spacing:.16em;
+    color:var(--accent);
+    border:1px solid var(--line2);
+  }
+  .note{
+    margin:22px 0 0;
+    font-size:12px;
+    line-height:1.9;
+    color:var(--dim);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    position:relative;
+    z-index:1;
+    flex:0 0 auto;
+    max-width:760px;
+    width:100%;
+    margin:0 auto;
+    padding:56px 24px 40px;
+    color:var(--dim);
+    font-size:11px;
+    letter-spacing:.18em;
+  }
+
+  @media (max-width:560px){
+    .show{
+      grid-template-columns:1fr;
+      gap:10px;
+      padding:22px 0;
+    }
+    .date .dow{
+      display:inline;
+      margin-left:10px;
+    }
+    header{padding-top:48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Singer Songwriter</p>
+    <h1>継歌<span class="slash">/</span><span class="roman">KEIKA</span></h1>
+    <p class="tag">弾き語りとロックンロール</p>
+    <span class="rule"></span>
+  </header>
+
+  <section aria-labelledby="live">
+    <div class="sec-head">
+      <h2 id="live">Live</h2>
+      <span class="ja">ライブ情報</span>
+    </div>
+
+    <ul class="shows">
+      <li class="show">
+        <div class="date">2027.01.09<span class="dow">SAT</span></div>
+        <div class="where">
+          <p class="venue">白楽Nap</p>
+          <p class="city">横浜</p>
+          <p class="status">詳細未定</p>
+        </div>
+      </li>
+      <li class="show">
+        <div class="date">2027.02.07<span class="dow">SUN</span></div>
+        <div class="where">
+          <p class="venue">白楽Nap</p>
+          <p class="city">横浜</p>
+          <p class="status">詳細未定</p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="note">開場・開演時間、チケット料金は決まり次第こちらでお知らせします。</p>
+  </section>
+
+</div>
+
+<footer>&copy; 2026 継歌 / KEIKA</footer>
+</body>
+</html>
