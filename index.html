@@ -24,7 +24,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
     background:var(--bg);
     color:var(--fg);
@@ -46,123 +46,141 @@
       repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, rgba(0,0,0,0) 1px 3px);
     z-index:0;
   }
-  .wrap{
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- layout ---------- */
+  .page{
     position:relative;
     z-index:1;
     width:100%;
-    max-width:760px;
+    max-width:960px;
     margin:0 auto;
-    padding:0 24px;
+    padding:56px 28px 72px;
     flex:1 0 auto;
+    display:grid;
+    grid-template-columns:196px minmax(0,1fr);
+    gap:56px;
+    align-items:start;
   }
 
-  /* ---------- header ---------- */
-  header{
-    padding:clamp(56px,13vh,120px) 0 clamp(40px,7vh,64px);
-    border-bottom:1px solid var(--line);
+  /* ---------- side menu ---------- */
+  .side{
+    position:sticky;
+    top:48px;
   }
-  .eyebrow{
-    font-size:12px;
-    letter-spacing:.18em;
+  .side nav{
+    border-top:1px solid var(--line2);
+  }
+  .side a{
+    display:block;
+    padding:15px 2px;
+    border-bottom:1px solid var(--line);
     color:var(--dim);
-    margin:0 0 20px;
+    text-decoration:none;
+    font-size:13px;
+    letter-spacing:.14em;
+    line-height:1.4;
+    transition:color .15s ease;
+  }
+  .side a:first-child{
+    font-size:11px;
+    letter-spacing:.2em;
+  }
+  .side a:hover,
+  .side a:focus-visible{
+    color:var(--fg);
+    outline:none;
+  }
+
+  /* ---------- main ---------- */
+  main{min-width:0;display:flex;flex-direction:column;gap:64px}
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.22em;
+    color:var(--dim);
+    margin:0 0 14px;
+    text-align:center;
+  }
+  .title-box{
+    border:3px double var(--line2);
+    padding:34px 20px;
+    text-align:center;
+    scroll-margin-top:24px;
   }
   h1{
     margin:0;
-    font-size:clamp(50px,14vw,96px);
-    line-height:1.02;
+    font-size:clamp(44px,11vw,76px);
+    line-height:1.05;
     font-weight:800;
-    letter-spacing:.06em;
+    letter-spacing:.14em;
+    text-indent:.14em;
   }
-  .rule{
-    display:block;
-    width:56px;
-    height:3px;
-    background:var(--fg);
-    margin:34px 0 0;
+
+  section{scroll-margin-top:24px}
+  .bar{
+    margin:0 0 26px;
+    border:1px solid var(--line2);
+    padding:14px 16px;
+    text-align:center;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.24em;
+    line-height:1.4;
+    text-indent:.24em;
   }
 
   /* ---------- live ---------- */
-  section{
-    padding:clamp(40px,7vh,72px) 0 0;
-  }
-  .sec-head{
-    margin:0 0 26px;
-  }
-  h2{
-    margin:0;
-    font-size:clamp(20px,4.6vw,26px);
-    font-weight:800;
-    letter-spacing:.08em;
-    line-height:1.3;
-  }
-  .shows{
-    list-style:none;
-    margin:0;
-    padding:0;
-    border-top:1px solid var(--line2);
-  }
-  .show{
-    border-bottom:1px solid var(--line);
-  }
-  .show-btn{
+  .live-btn{
+    display:block;
     width:100%;
-    display:grid;
-    grid-template-columns:132px 1fr auto;
-    gap:6px 28px;
-    align-items:start;
-    padding:26px 0;
-    margin:0;
+    padding:30px 20px 26px;
     background:none;
-    border:0;
+    border:1px solid var(--line2);
     color:inherit;
     font:inherit;
-    text-align:left;
+    text-align:center;
     cursor:pointer;
     -webkit-tap-highlight-color:transparent;
-    transition:opacity .15s ease;
+    transition:border-color .15s ease, background-color .15s ease, opacity .15s ease;
   }
-  .show-btn:active{opacity:.6}
-  .show-btn:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-  .date{
-    font-size:19px;
-    font-weight:700;
-    letter-spacing:.06em;
-    white-space:nowrap;
-    line-height:1.35;
+  .live-btn:active{opacity:.6}
+  .live-btn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+  @media (hover:hover){
+    .live-btn:hover{border-color:var(--dim);background:var(--bg2)}
   }
-  .date .dow{
+  .live-date{
     display:block;
-    font-size:13px;
-    font-weight:400;
+    font-size:23px;
+    font-weight:700;
     letter-spacing:.08em;
-    color:var(--dim);
-    margin-top:4px;
+    line-height:1.4;
   }
-  .where .venue{
+  .live-date .dow{
+    font-size:14px;
+    font-weight:400;
+    letter-spacing:.06em;
+    color:var(--dim);
+    margin-left:8px;
+  }
+  .live-venue{
     display:block;
-    font-size:19px;
+    margin-top:10px;
+    font-size:17px;
     font-weight:700;
-    letter-spacing:.04em;
-    line-height:1.35;
-    margin:0;
-  }
-  .where .city{
-    display:block;
-    font-size:12px;
-    letter-spacing:.16em;
-    color:var(--dim);
-    margin:6px 0 0;
+    letter-spacing:.08em;
+    line-height:1.4;
   }
   .cue{
-    display:flex;
+    display:inline-flex;
     align-items:center;
     gap:8px;
-    padding-top:5px;
+    margin-top:16px;
     color:var(--dim);
     font-size:11px;
-    letter-spacing:.16em;
-    white-space:nowrap;
+    letter-spacing:.18em;
     transition:color .15s ease;
   }
   .cue-mark{
@@ -182,63 +200,66 @@
   }
   .cue-mark::before{left:3px;right:3px;top:50%;height:1px;transform:translateY(-50%)}
   .cue-mark::after{top:3px;bottom:3px;left:50%;width:1px;transform:translateX(-50%);transition:opacity .2s ease}
-  .show-btn[aria-expanded="true"] .cue-mark::after{opacity:0}
-  .show-btn[aria-expanded="true"] .cue{color:var(--fg)}
+  .live-btn[aria-expanded="true"] .cue-mark::after{opacity:0}
+  .live-btn[aria-expanded="true"] .cue{color:var(--fg)}
   @media (hover:hover){
-    .show-btn:hover .cue{color:var(--fg)}
+    .live-btn:hover .cue{color:var(--fg)}
   }
 
   /* ---------- detail ---------- */
   .detail{
-    padding:0 0 32px;
+    border:1px solid var(--line2);
+    border-top:0;
+    padding:34px 22px 32px;
   }
   .detail[hidden]{display:none}
   .detail-inner{
-    border-left:1px solid var(--line2);
-    padding:2px 0 2px 20px;
+    max-width:400px;
+    margin:0 auto;
+    text-align:center;
   }
   .d-title{
-    margin:0 0 6px;
+    margin:0 0 8px;
     font-size:17px;
     font-weight:700;
-    letter-spacing:.03em;
-    line-height:1.5;
+    letter-spacing:.04em;
+    line-height:1.6;
   }
   .d-note{
-    margin:0 0 20px;
+    margin:0 0 26px;
     font-size:13px;
-    letter-spacing:.03em;
+    letter-spacing:.04em;
     color:var(--dim);
-    line-height:1.6;
+    line-height:1.7;
   }
   .d-specs{
     list-style:none;
-    margin:0 0 22px;
+    margin:0 0 28px;
     padding:0;
-    display:grid;
-    gap:7px;
     font-size:15px;
-    letter-spacing:.03em;
-    line-height:1.5;
+    letter-spacing:.04em;
+    line-height:2;
   }
   .d-label{
-    margin:0 0 12px;
+    margin:0 0 14px;
     font-size:12px;
-    letter-spacing:.14em;
+    letter-spacing:.16em;
     color:var(--dim);
   }
   .acts{
     list-style:none;
-    margin:0;
+    margin:0 auto;
     padding:0;
+    max-width:360px;
     display:grid;
-    gap:10px;
+    gap:11px;
     counter-reset:act;
+    text-align:left;
   }
   .acts li{
     counter-increment:act;
     display:grid;
-    grid-template-columns:1.5em 1fr auto;
+    grid-template-columns:1.4em 1fr auto;
     gap:10px;
     align-items:baseline;
     font-size:15px;
@@ -251,9 +272,34 @@
     color:var(--dim);
   }
   .act-time{
-    font-size:13px;
+    font-size:12px;
     color:var(--dim);
     white-space:nowrap;
+  }
+
+  /* ---------- release ---------- */
+  .release{
+    border:1px solid var(--line);
+    padding:34px 20px 30px;
+    text-align:center;
+  }
+  .release-title{
+    margin:0 0 24px;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.06em;
+    line-height:1.8;
+  }
+  .release figure{margin:0}
+  .release img{
+    display:block;
+    width:auto;
+    max-width:min(100%,420px);
+    max-height:68vh;
+    height:auto;
+    margin:0 auto;
+    border:1px solid var(--line2);
+    background:var(--bg2);
   }
 
   /* ---------- footer ---------- */
@@ -261,81 +307,122 @@
     position:relative;
     z-index:1;
     flex:0 0 auto;
-    max-width:760px;
+    max-width:960px;
     width:100%;
     margin:0 auto;
-    padding:56px 24px 40px;
+    padding:36px 28px 44px;
+    border-top:1px solid var(--line);
     color:var(--dim);
     font-size:11px;
     letter-spacing:.18em;
+    text-align:center;
   }
 
-  @media (max-width:560px){
-    .show-btn{
-      grid-template-columns:1fr auto;
-      gap:8px 16px;
-      padding:22px 0;
+  @media (max-width:720px){
+    .page{
+      grid-template-columns:1fr;
+      gap:36px;
+      padding:28px 20px 56px;
     }
-    .date{grid-column:1;grid-row:1}
-    .cue{grid-column:2;grid-row:1;justify-self:end;padding-top:4px}
-    .where{grid-column:1;grid-row:2}
-    .detail{padding-left:0}
-    .detail-inner{padding-left:16px}
-    .date .dow{
-      display:inline;
-      margin-left:8px;
+    .side{
+      position:static;
     }
-    header{padding-top:48px}
+    .side nav{
+      display:flex;
+      flex-wrap:wrap;
+      border-top:0;
+    }
+    .side a{
+      flex:1 1 auto;
+      text-align:center;
+      padding:12px 10px;
+      border-top:1px solid var(--line2);
+      border-bottom:1px solid var(--line);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .side a:first-child{
+      font-size:12px;
+      letter-spacing:.14em;
+    }
+    main{gap:44px}
+    .title-box{padding:26px 14px}
+    .bar{font-size:13px;letter-spacing:.2em;text-indent:.2em;margin-bottom:20px}
+    .live-date{font-size:20px}
+    .live-venue{font-size:16px}
+    .detail{padding:28px 16px 26px}
+    .acts li{font-size:14px;grid-template-columns:1.3em 1fr auto;gap:8px}
+    .act-time{font-size:11px}
+    .release{padding:28px 16px 24px}
+    .release-title{font-size:14px;margin-bottom:20px}
+    .release img{max-width:100%;max-height:none}
+    footer{padding:28px 20px 36px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <p class="eyebrow">シンガーソングライター</p>
-    <h1>継歌</h1>
-    <span class="rule"></span>
-  </header>
+<div class="page">
 
-  <section aria-labelledby="live">
-    <div class="sec-head">
-      <h2 id="live">ライブ情報</h2>
+  <aside class="side">
+    <nav aria-label="メニュー">
+      <a href="#top">トップ</a>
+      <a href="#live">ライブ情報</a>
+      <a href="#release">New Release</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div id="top">
+      <p class="eyebrow">シンガーソングライター</p>
+      <div class="title-box">
+        <h1>継歌</h1>
+      </div>
     </div>
 
-    <ul class="shows">
-      <li class="show">
-        <button class="show-btn" type="button" aria-expanded="false" aria-controls="show-20270109">
-          <span class="date">2027.01.09<span class="dow">（土）</span></span>
-          <span class="where">
-            <span class="venue">白楽Nap</span>
-            <span class="city">横浜</span>
-          </span>
-          <span class="cue"><span class="cue-label">詳細</span><span class="cue-mark" aria-hidden="true"></span></span>
-        </button>
-        <div class="detail" id="show-20270109" hidden>
-          <div class="detail-inner">
-            <p class="d-title">2027年1/9（土）「Delight （歓喜）」</p>
-            <p class="d-note">ーウタイ始め（先着にて振る舞い酒あり）ー</p>
-            <ul class="d-specs">
-              <li>・会場：白楽Nap</li>
-              <li>・OP/ST 17:10/17:30</li>
-              <li>・入場料：¥1.600＋1dr¥600</li>
-            </ul>
-            <p class="d-label">（出演順）</p>
-            <ol class="acts">
-              <li><span class="act-name">継歌（けいた）</span><span class="act-time">（17:30-18:00）</span></li>
-              <li><span class="act-name">黒羽ヒロユキ</span><span class="act-time">（18:05–18:35）</span></li>
-              <li><span class="act-name">梅本友樹</span><span class="act-time">（18:40-19:10）</span></li>
-              <li><span class="act-name">sacci</span><span class="act-time">（19:15-19:45）</span></li>
-              <li><span class="act-name">NAOKI KATO</span><span class="act-time">（19:50-20:20）</span></li>
-              <li><span class="act-name">黒田梢</span><span class="act-time">（20:25-20:55）</span></li>
-            </ol>
-          </div>
+    <section id="live" aria-labelledby="live-h">
+      <h2 class="bar" id="live-h">ライブ情報</h2>
+
+      <button class="live-btn" type="button" aria-expanded="false" aria-controls="show-20270109">
+        <span class="live-date">2027.01.09<span class="dow">（土）</span></span>
+        <span class="live-venue">白楽Nap</span>
+        <span class="cue"><span class="cue-label">詳細</span><span class="cue-mark" aria-hidden="true"></span></span>
+      </button>
+
+      <div class="detail" id="show-20270109" hidden>
+        <div class="detail-inner">
+          <p class="d-title">2027年1/9（土）「Delight （歓喜）」</p>
+          <p class="d-note">ーウタイ始め（先着にて振る舞い酒あり）ー</p>
+          <ul class="d-specs">
+            <li>・会場：白楽Nap</li>
+            <li>・OP/ST 17:10/17:30</li>
+            <li>・入場料：¥1.600＋1dr¥600</li>
+          </ul>
+          <p class="d-label">（出演順）</p>
+          <ol class="acts">
+            <li><span class="act-name">継歌（けいた）</span><span class="act-time">（17:30-18:00）</span></li>
+            <li><span class="act-name">黒羽ヒロユキ</span><span class="act-time">（18:05–18:35）</span></li>
+            <li><span class="act-name">梅本友樹</span><span class="act-time">（18:40-19:10）</span></li>
+            <li><span class="act-name">sacci</span><span class="act-time">（19:15-19:45）</span></li>
+            <li><span class="act-name">NAOKI KATO</span><span class="act-time">（19:50-20:20）</span></li>
+            <li><span class="act-name">黒田梢</span><span class="act-time">（20:25-20:55）</span></li>
+          </ol>
         </div>
-      </li>
-    </ul>
-  </section>
+      </div>
+    </section>
+
+    <section id="release" aria-labelledby="release-h">
+      <h2 class="bar" id="release-h">New Release</h2>
+      <div class="release">
+        <p class="release-title">2026/11/13 「教科書ロックンロール」リリース</p>
+        <figure>
+          <img src="kyokasho-rocknroll.jpg" alt="「教科書ロックンロール」手書き歌詞ノート" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+  </main>
 
 </div>
 
@@ -343,7 +430,7 @@
 
 <script>
   (function () {
-    var buttons = document.querySelectorAll('.show-btn');
+    var buttons = document.querySelectorAll('.live-btn');
     Array.prototype.forEach.call(buttons, function (btn) {
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
       if (!panel) return;
