@@ -65,6 +65,22 @@
     align-items:start;
   }
 
+  /* ---------- hero ---------- */
+  .hero{
+    margin:0;
+    text-align:center;
+  }
+  .hero img{
+    display:block;
+    width:auto;
+    max-width:min(100%,560px);
+    max-height:66vh;
+    height:auto;
+    margin:0 auto;
+    border:1px solid var(--line2);
+    background:var(--bg2);
+  }
+
   /* ---------- side menu ---------- */
   .side{
     position:sticky;
@@ -280,26 +296,22 @@
   /* ---------- release ---------- */
   .release{
     border:1px solid var(--line);
-    padding:34px 20px 30px;
+    padding:52px 20px;
     text-align:center;
   }
-  .release-title{
-    margin:0 0 24px;
-    font-size:15px;
-    font-weight:700;
-    letter-spacing:.06em;
-    line-height:1.8;
+  .release-date{
+    margin:0 0 14px;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--dim);
+    line-height:1.6;
   }
-  .release figure{margin:0}
-  .release img{
-    display:block;
-    width:auto;
-    max-width:min(100%,420px);
-    max-height:68vh;
-    height:auto;
-    margin:0 auto;
-    border:1px solid var(--line2);
-    background:var(--bg2);
+  .release-title{
+    margin:0;
+    font-size:19px;
+    font-weight:700;
+    letter-spacing:.08em;
+    line-height:1.8;
   }
 
   /* ---------- footer ---------- */
@@ -353,9 +365,9 @@
     .detail{padding:28px 16px 26px}
     .acts li{font-size:14px;grid-template-columns:1.3em 1fr auto;gap:8px}
     .act-time{font-size:11px}
-    .release{padding:28px 16px 24px}
-    .release-title{font-size:14px;margin-bottom:20px}
-    .release img{max-width:100%;max-height:none}
+    .release{padding:38px 16px}
+    .release-title{font-size:17px}
+    .hero img{max-height:none}
     footer{padding:28px 20px 36px}
   }
 </style>
@@ -373,6 +385,10 @@
   </aside>
 
   <main>
+
+    <figure class="hero">
+      <img src="profile.jpg" alt="「教科書ロックンロール」手書き歌詞ノート">
+    </figure>
 
     <div id="top">
       <p class="eyebrow">シンガーソングライター</p>
@@ -415,10 +431,8 @@
     <section id="release" aria-labelledby="release-h">
       <h2 class="bar" id="release-h">New Release</h2>
       <div class="release">
-        <p class="release-title">2026/11/13 「教科書ロックンロール」リリース</p>
-        <figure>
-          <img src="kyokasho-rocknroll.jpg" alt="「教科書ロックンロール」手書き歌詞ノート" loading="lazy">
-        </figure>
+        <p class="release-date">2026/11/13</p>
+        <p class="release-title">「教科書ロックンロール」リリース</p>
       </div>
     </section>
 
