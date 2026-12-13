@@ -5,11 +5,11 @@
 - 公開URL: https://kankankanka0107-cyber.github.io/keita-music/
 - 構成: `index.html` 1枚（CSS・JavaScriptはファイル内に直書き、外部CDN・外部フォントなし）
 - 画像: `profile.jpg`（最上部のメインビジュアル＝「教科書ロックンロール」手書き歌詞ノート）
-- 表記: 見出し「New Release」以外の画面の文言は日本語
+- 表記: 見出し「New Release」とリンク名「TuneCore」以外の画面の文言は日本語
 
 ## レイアウト
 
-- PC: 左サイドメニュー（トップ／ライブ情報／New Release）＋右メインの2カラム
+- PC: 左サイドメニュー（トップ／ライブ情報／New Release／リンク）＋右メインの2カラム
 - スマートフォン: 上部にメニュー、その下にメインが縦に並ぶ
 - 見出しはすべて枠線で囲んだ中央揃え
 
@@ -50,5 +50,15 @@
 ## New Release の更新
 
 `<section id="release">` の `.release-date` と `.release-title` を書き換えます。
+
+## リンク欄の更新
+
+`<section id="links">` の `.links` の中に `<a>` を足します。外部サイトは `target="_blank"` と `rel="noopener noreferrer"` を付け、続けて足すときは前の行との境目が自動で線になるため `.links a + a` の指定に任せます。
+
+```html
+<a href="https://example.com/" target="_blank" rel="noopener noreferrer">
+  <span>表示名</span><span class="link-mark" aria-hidden="true">↗</span>
+</a>
+```
 
 保存して `git push` すると、1分ほどで公開ページに反映されます。

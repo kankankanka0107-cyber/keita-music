@@ -314,6 +314,39 @@
     line-height:1.8;
   }
 
+  /* ---------- links ---------- */
+  .links{
+    border:1px solid var(--line);
+  }
+  .links a{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:24px 20px;
+    color:var(--fg);
+    text-decoration:none;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.1em;
+    line-height:1.4;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color .15s ease, color .15s ease;
+  }
+  .links a + a{border-top:1px solid var(--line)}
+  .links a:active{opacity:.6}
+  .links a:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+  @media (hover:hover){
+    .links a:hover{background:var(--bg2)}
+  }
+  .link-mark{
+    flex:0 0 auto;
+    font-size:13px;
+    font-weight:400;
+    letter-spacing:0;
+    color:var(--dim);
+  }
+
   /* ---------- footer ---------- */
   footer{
     position:relative;
@@ -367,6 +400,7 @@
     .act-time{font-size:11px}
     .release{padding:38px 16px}
     .release-title{font-size:17px}
+    .links a{padding:20px 16px;font-size:15px;letter-spacing:.06em}
     .hero img{max-height:none}
     footer{padding:28px 20px 36px}
   }
@@ -381,6 +415,7 @@
       <a href="#top">トップ</a>
       <a href="#live">ライブ情報</a>
       <a href="#release">New Release</a>
+      <a href="#links">リンク</a>
     </nav>
   </aside>
 
@@ -433,6 +468,15 @@
       <div class="release">
         <p class="release-date">2026/11/13</p>
         <p class="release-title">「教科書ロックンロール」リリース</p>
+      </div>
+    </section>
+
+    <section id="links" aria-labelledby="links-h">
+      <h2 class="bar" id="links-h">リンク</h2>
+      <div class="links">
+        <a href="https://www.tunecore.co.jp/artists?id=1177209" target="_blank" rel="noopener noreferrer">
+          <span>TuneCore</span><span class="link-mark" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
