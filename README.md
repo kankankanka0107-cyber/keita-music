@@ -5,7 +5,7 @@
 - 公開URL: https://kankankanka0107-cyber.github.io/keita-music/
 - 構成: `index.html` 1枚（CSS・JavaScriptはファイル内に直書き、外部CDN・外部フォントなし）
 - 画像: `profile.jpg`（最上部のメインビジュアル＝「教科書ロックンロール」手書き歌詞ノート）
-- 表記: 見出し「New Release」とリンク名「TuneCore」以外の画面の文言は日本語
+- 表記: 見出し「New Release」とリンク名（TuneCore、LINEオープンチャット「継歌がいるとこ」）以外の画面の文言は日本語
 
 ## レイアウト
 
